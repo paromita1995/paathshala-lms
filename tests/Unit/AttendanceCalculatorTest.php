@@ -22,6 +22,7 @@ class AttendanceCalculatorTest extends TestCase
             'repeated join on one connection' => [[['joined', 0, 'a'], ['joined', 5, 'a'], ['left', 30, 'a']], 30, 2, false],
             'leave without join' => [[['left', 30, 'a']], 0, 0, false],
             'no leave event' => [[['joined', 45, 'a']], 15, 1, true],
+            'three visits' => [[['joined', 0, 'a'], ['left', 10, 'a'], ['joined', 15, 'b'], ['left', 35, 'b'], ['joined', 40, 'c'], ['left', 60, 'c']], 50, 3, false],
         ];
     }
 

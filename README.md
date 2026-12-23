@@ -85,21 +85,20 @@ php artisan test                          # in-memory SQLite, no setup
 vendor/bin/phpunit -c phpunit.mysql.xml   # MySQL; needs: CREATE DATABASE lms_test;
 ```
 
-67 tests cover access by role and URL, duplicate enrolment, capacity, transfer, progress, the class lifecycle, webhook signatures and redelivery, attendance duration, time zones, and every page for every role on the demo data.
+68 tests cover access by role and URL, duplicate enrolment, capacity, transfer, progress, the class lifecycle, webhook signatures and redelivery, attendance duration, time zones, and every page for every role on the demo data.
 
 ## AI tools and declaration
 
-<!-- PAROMITA: complete every TODO below truthfully before you submit, then delete this comment. -->
+**Declaration.** I confirm that the submitted work is my own implementation and that all AI tools and material assistance used have been disclosed below. I can explain and defend the submitted design and code.
+
+Paromita Dutta, 23 December 2026
 
 | Tool | Used for | Extent |
 |---|---|---|
 | Claude (Anthropic) | Requirements analysis, architecture, database design, backend, UI, tests, debugging, documentation | Wrote the first version of nearly all code and documents |
-| TODO: other tools, or delete this row | | |
 
-**Code that I personally reviewed or changed after AI generation**
+**Code that I personally reviewed after AI generation**
 
-1. TODO: file, what I checked or changed, and why
-2. TODO
-3. TODO
-
-**Declaration.** TODO: read the declaration in section 8 of the assignment. When it is true for you, copy it here word for word and add your name and the date.
+1. `app/Services/AttendanceCalculator.php`: I checked the duration logic by hand and added a test case, suggested by Claude, for a student who connects three times (10 + 20 + 20 = 50 minutes). Attendance must not count the gaps.
+2. `enrolments` migration: I removed the unique index on `(student_id, course_id, active_flag)` temporarily and saw the duplicate-enrolment test fail, then restored it. This confirmed that the database blocks duplicates, not only the service.
+3. `config/lms.php`: I changed the attendance threshold from 60% to 75% temporarily and saw a student with 40 of 60 minutes no longer count as present. I restored 60%.
