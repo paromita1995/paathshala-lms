@@ -1,0 +1,36 @@
+digraph lms {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, labelloc=t, label="LMS entity relationship diagram", nodesep=0.45, ranksep=1.3, bgcolor=white, pad=0.3];
+  node [shape=plain, fontname="Helvetica", fontsize=12];
+  edge [fontname="Helvetica", fontsize=11, color="#4a6463", arrowhead=crow, arrowtail=none, dir=both];
+  users [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>users</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR><TR><TD ALIGN="LEFT">UQ email</TD></TR><TR><TD ALIGN="LEFT">role (admin, instructor, student)</TD></TR><TR><TD ALIGN="LEFT">is_active</TD></TR><TR><TD ALIGN="LEFT">timezone</TD></TR></TABLE>>];
+  courses [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>courses</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">UQ code</TD></TR><TR><TD ALIGN="LEFT">title, description</TD></TR><TR><TD ALIGN="LEFT">status (draft, active, archived)</TD></TR><TR><TD ALIGN="LEFT">FK instructor_id (lead)</TD></TR></TABLE>>];
+  modules [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>modules</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK course_id</TD></TR><TR><TD ALIGN="LEFT">title</TD></TR><TR><TD ALIGN="LEFT">position</TD></TR></TABLE>>];
+  lessons [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>lessons</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK module_id</TD></TR><TR><TD ALIGN="LEFT">title</TD></TR><TR><TD ALIGN="LEFT">type (video, file, text)</TD></TR><TR><TD ALIGN="LEFT">body, external_url, file_path</TD></TR><TR><TD ALIGN="LEFT">position</TD></TR><TR><TD ALIGN="LEFT">is_published</TD></TR></TABLE>>];
+  batches [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>batches</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK course_id</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR><TR><TD ALIGN="LEFT">FK instructor_id (optional)</TD></TR><TR><TD ALIGN="LEFT">starts_on, ends_on, capacity</TD></TR><TR><TD ALIGN="LEFT">UQ (course_id, name)</TD></TR><TR><TD ALIGN="LEFT">UQ (id, course_id)</TD></TR></TABLE>>];
+  enrolments [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>enrolments</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK student_id</TD></TR><TR><TD ALIGN="LEFT">FK (batch_id, course_id)</TD></TR><TR><TD ALIGN="LEFT">status (active, inactive, cancelled)</TD></TR><TR><TD ALIGN="LEFT">enrolled_at, ended_at</TD></TR><TR><TD ALIGN="LEFT">active_flag (generated)</TD></TR><TR><TD ALIGN="LEFT">UQ (student_id, course_id, active_flag)</TD></TR></TABLE>>];
+  enrolment_changes [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>enrolment_changes</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK enrolment_id</TD></TR><TR><TD ALIGN="LEFT">type</TD></TR><TR><TD ALIGN="LEFT">FK from_batch_id, to_batch_id</TD></TR><TR><TD ALIGN="LEFT">from_status, to_status, reason</TD></TR><TR><TD ALIGN="LEFT">FK changed_by</TD></TR></TABLE>>];
+  lesson_completions [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>lesson_completions</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK student_id</TD></TR><TR><TD ALIGN="LEFT">FK lesson_id</TD></TR><TR><TD ALIGN="LEFT">completed_at</TD></TR><TR><TD ALIGN="LEFT">UQ (student_id, lesson_id)</TD></TR></TABLE>>];
+  live_classes [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>live_classes</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK (batch_id, course_id), batch optional</TD></TR><TR><TD ALIGN="LEFT">FK instructor_id</TD></TR><TR><TD ALIGN="LEFT">title, description</TD></TR><TR><TD ALIGN="LEFT">UQ (provider, provider_room_id)</TD></TR><TR><TD ALIGN="LEFT">status (scheduled, live, completed, cancelled)</TD></TR><TR><TD ALIGN="LEFT">starts_at, ends_at</TD></TR><TR><TD ALIGN="LEFT">actual_started_at, actual_ended_at</TD></TR><TR><TD ALIGN="LEFT">recording_url</TD></TR><TR><TD ALIGN="LEFT">CHECK ends_at &gt; starts_at</TD></TR></TABLE>>];
+  live_class_transitions [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>live_class_transitions</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK live_class_id</TD></TR><TR><TD ALIGN="LEFT">from_status, to_status, reason</TD></TR><TR><TD ALIGN="LEFT">FK changed_by</TD></TR></TABLE>>];
+  attendance_events [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>attendance_events</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK live_class_id</TD></TR><TR><TD ALIGN="LEFT">FK student_id</TD></TR><TR><TD ALIGN="LEFT">type (link_opened, joined, left)</TD></TR><TR><TD ALIGN="LEFT">source, connection_id</TD></TR><TR><TD ALIGN="LEFT">UQ (provider, provider_event_id)</TD></TR><TR><TD ALIGN="LEFT">occurred_at</TD></TR></TABLE>>];
+  attendances [label=<<TABLE BORDER="1" COLOR="#8fa9a7" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#0a4340"><FONT COLOR="white"><B>attendances</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK id</TD></TR><TR><TD ALIGN="LEFT">FK live_class_id</TD></TR><TR><TD ALIGN="LEFT">FK student_id</TD></TR><TR><TD ALIGN="LEFT">FK batch_id (at class time)</TD></TR><TR><TD ALIGN="LEFT">status, duration_seconds</TD></TR><TR><TD ALIGN="LEFT">first_joined_at, last_left_at, join_count</TD></TR><TR><TD ALIGN="LEFT">is_late, is_estimated</TD></TR><TR><TD ALIGN="LEFT">override_status, note, overridden_by</TD></TR><TR><TD ALIGN="LEFT">UQ (live_class_id, student_id)</TD></TR></TABLE>>];
+  users -> courses [label="leads"];
+  users -> batches [label="teaches"];
+  users -> enrolments [label=""];
+  users -> lesson_completions [label=""];
+  users -> live_classes [label="teaches"];
+  courses -> modules [label=""];
+  modules -> lessons [label=""];
+  courses -> batches [label=""];
+  courses -> enrolments [label=""];
+  courses -> live_classes [label=""];
+  batches -> enrolments [label=""];
+  batches -> live_classes [label=""];
+  enrolments -> enrolment_changes [label=""];
+  lessons -> lesson_completions [label=""];
+  live_classes -> live_class_transitions [label=""];
+  live_classes -> attendance_events [label=""];
+  live_classes -> attendances [label=""];
+  users -> attendances [label=""];
+  users -> attendance_events [label=""];
+}
